@@ -220,3 +220,16 @@ Both scripts are in this repository. The tree took 5 minutes 11 seconds to build
 from a 33 GB TSV inside a tar.gz, reading the archive as a stream, so it does not
 need to be unpacked first. Peak memory is a few GB; this is a workstation job
 rather than a laptop one.
+
+# Lepidoptera and Arthropoda BIN representatives
+
+`filter_bcdm_bin_representatives.py` (in `src/evospaice/ingest/`) selected one
+record per BIN from `BOLD_Public.30-Jun-2026.tsv`, cropped to the Leray window
+with up to two primer mismatches. The TSV outputs are too large for git; their
+run reports are tracked:
+
+- [BOLD_Public.30-Jun-2026-Lepidoptera-BIN-representatives_report.txt](BOLD_Public.30-Jun-2026-Lepidoptera-BIN-representatives_report.txt):
+  181,078 representatives, used for the trees in the manuscript (99.1% cropped
+  at a primer match, 0.9% kept uncropped).
+- [BOLD_Public.30-Jun-2026-Arthropoda-BIN-representatives_report.txt](BOLD_Public.30-Jun-2026-Arthropoda-BIN-representatives_report.txt):
+  1,138,905 representatives (90.8% cropped, 9.2% uncropped).
