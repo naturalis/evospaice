@@ -51,8 +51,11 @@ References: [ingest/README](../../src/evospaice/ingest/), `filter_bcdm_bin_repre
 
 ## Primer-window cropping
 
-Decision: crop each record to the Leray-313 COI window before embedding. The default primer set is `leray` (forward-only, roughly 313 bp). Primer search tries an exact IUPAC match first, then a mismatch-tolerant fallback of up to two mismatches. Records with no primer match are kept untrimmed as a last-resort BIN representative and tagged accordingly. An optional sub-window crop is available, and other primer sets (`folmer`, `zeale`, `elbrecht_bf2`) are configurable.
+Decision: crop each record to the Leray-313 COI window (forward-only, roughly 313 bp) before embedding. Two scripts do this, with different rules:
 
-Rationale: records come from different assays and cover different, partially overlapping sub-regions. Embedding one consistent window is what keeps the vectors comparable across records; a model vector of a Leray fragment and of a full-length COI of the same species are not guaranteed to coincide. Mismatch tolerance recovers records where a single SNP or sequencing error sits in the primer site: on a 100k Arthropoda sample it cut the unmatched share from 57% to 7% for about 30% more runtime.
+- **Insect embedding run (6.98M records, 27 March 2026 release):** `extract_primer_regions.py` keeps only records with an exact IUPAC match to the forward primer and a window of 140–600 bp; all other records are discarded. This kept 7,303,227 of 19,215,510 COI-5P records (38%), of which 6,979,067 are Insecta. See [validation-report.md](../operations/validation-report.md).
+- **BIN representatives for tree building (30 June 2026 release):** `filter_bcdm_bin_representatives.py` tries an exact IUPAC match first, then a mismatch-tolerant fallback of up to two mismatches. Records with no primer match are kept untrimmed as a last-resort BIN representative and tagged accordingly. An optional sub-window crop is available, and other primer sets (`folmer`, `zeale`, `elbrecht_bf2`) are configurable.
+
+Rationale: records come from different assays and cover different, partially overlapping sub-regions. Embedding one consistent window is what keeps the vectors comparable across records; a model vector of a Leray fragment and of a full-length COI of the same species are not guaranteed to coincide. Mismatch tolerance (BIN-representative script only) recovers records where a single SNP or sequencing error sits in the primer site: on a 100k-row Arthropoda sample it cut the unmatched share of representatives from 57% to 7% for about 30% more runtime.
 
 References: [ingest/README](../../src/evospaice/ingest/), `filter_bcdm_bin_representatives.py`.

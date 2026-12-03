@@ -1,0 +1,57 @@
+evospaice BCDM BIN-representative filter report
+================================================
+Input file:       data/BOLD_Public.30-Jun-2026.tsv
+Output file:      data/BOLD_Public.30-Jun-2026-Arthropoda-BIN-representatives.tsv
+Taxon filter:     phylum:arthropoda
+Marker filter:    COI-5P
+Primer set:       leray — Leray/jgLCO1490 forward primer, cropped to end of read, ~313 bp COI mini-barcode.
+Target length:    313 bp (spanning range 280-400 bp)
+Max mismatches:   2 (per primer, 0 = exact match only)
+
+Row counts
+------------------------------------------------
+Total rows read:                23954047
+Rows after taxon/marker filter: 18665196 (77.9% of total)
+Distinct BINs after filter:     1138906
+Selected BIN representatives:   1138905 (100.0% of BINs)
+  dropped (empty_after_crop): 192 (0.0% of filtered)
+  dropped (missing_bin): 1126242 (6.0% of filtered)
+
+Primer support among selected representatives
+------------------------------------------------
+  both: 0 (0.0%)
+  forward_only: 1033927 (90.8%)
+  reverse_only: 0 (0.0%)
+  none: 104978 (9.2%)
+
+Exact vs. mismatch-tolerant matches (of matched representatives)
+------------------------------------------------
+  exact (0 mismatches): 452877 (43.8%)
+  fuzzy (>0 mismatches): 581050 (56.2%)
+
+Window length (bp)
+------------------------------------------------
+  min=1 max=1665 mean=349.1
+
+Ambiguity fraction
+------------------------------------------------
+  min=0.000 max=1.000 mean=0.001
+
+Top 15 'class' values among filtered rows
+------------------------------------------------
+  Insecta: 17506058 (93.8% of filtered)
+  Arachnida: 518546 (2.8% of filtered)
+  Collembola: 282689 (1.5% of filtered)
+  Malacostraca: 212343 (1.1% of filtered)
+  Copepoda: 31610 (0.2% of filtered)
+  Thecostraca: 22911 (0.1% of filtered)
+  Branchiopoda: 21862 (0.1% of filtered)
+  Diplopoda: 9689 (0.1% of filtered)
+  Ostracoda: 6913 (0.0% of filtered)
+  Chilopoda: 6219 (0.0% of filtered)
+  Pycnogonida: 3805 (0.0% of filtered)
+  Symphyla: 588 (0.0% of filtered)
+  Merostomata: 370 (0.0% of filtered)
+  Diplura: 328 (0.0% of filtered)
+  Protura: 327 (0.0% of filtered)
+
