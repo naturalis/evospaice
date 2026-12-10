@@ -4,6 +4,16 @@ implemented, in `filter_bcdm_bin_representatives.py`: it takes a BOLD BCDM
 TSV export and, for a chosen taxon, picks one representative record per BIN
 (Barcode Index Number), trimmed to the window between a chosen primer pair.
 
+- `extract_primer_regions.py`
+	- Input: BOLD FASTA.
+	- Crops every record to a primer region (default Leray: from the end of the
+	  forward primer to the end of the read), using an exact IUPAC match only.
+	  Records with no match, or with a region outside 0.5× the minimum to 1.5×
+	  the maximum expected length (140–600 bp for Leray), are discarded.
+	- Produced `BOLD_Public_27-Mar-2026_leray.fasta` (7,303,227 of 19,215,510
+	  COI-5P records), the input to the 6.98M insect embedding run. See
+	  [validation-report.md](../../../docs/operations/validation-report.md#leray-cropping).
+
 - `filter_bcdm_bin_representatives.py`
 	- Input: BCDM TSV datapackage table from BOLD.
 	- Filters to a configurable higher taxon (`--taxon`, default `phylum:Arthropoda`).

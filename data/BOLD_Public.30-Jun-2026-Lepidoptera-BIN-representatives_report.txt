@@ -1,0 +1,57 @@
+evospaice BCDM BIN-representative filter report
+================================================
+Input file:       data/BOLD_Public.30-Jun-2026.tsv
+Output file:      data/BOLD_Public.30-Jun-2026-Lepidoptera-BIN-representatives.tsv
+Taxon filter:     order:lepidoptera
+Marker filter:    COI-5P
+Primer set:       leray — Leray/jgLCO1490 forward primer, cropped to end of read, ~313 bp COI mini-barcode.
+Target length:    313 bp (spanning range 280-400 bp)
+Max mismatches:   2 (per primer, 0 = exact match only)
+
+Row counts
+------------------------------------------------
+Total rows read:                23954047
+Rows after taxon/marker filter: 2092258 (8.7% of total)
+Distinct BINs after filter:     181079
+Selected BIN representatives:   181078 (100.0% of BINs)
+  dropped (empty_after_crop): 46 (0.0% of filtered)
+  dropped (missing_bin): 109499 (5.2% of filtered)
+
+Primer support among selected representatives
+------------------------------------------------
+  both: 0 (0.0%)
+  forward_only: 179450 (99.1%)
+  reverse_only: 0 (0.0%)
+  none: 1628 (0.9%)
+
+Exact vs. mismatch-tolerant matches (of matched representatives)
+------------------------------------------------
+  exact (0 mismatches): 113594 (63.3%)
+  fuzzy (>0 mismatches): 65856 (36.7%)
+
+Window length (bp)
+------------------------------------------------
+  min=49 max=1542 mean=321.4
+
+Ambiguity fraction
+------------------------------------------------
+  min=0.000 max=1.000 mean=0.002
+
+Top 15 'family' values among filtered rows
+------------------------------------------------
+  Geometridae: 245873 (11.8% of filtered)
+  Erebidae: 220536 (10.5% of filtered)
+  Gelechiidae: 165081 (7.9% of filtered)
+  Noctuidae: 152602 (7.3% of filtered)
+  Crambidae: 122180 (5.8% of filtered)
+  Tortricidae: 97397 (4.7% of filtered)
+  Nymphalidae: 87835 (4.2% of filtered)
+  Tineidae: 85052 (4.1% of filtered)
+  Saturniidae: 58989 (2.8% of filtered)
+  Pyralidae: 56994 (2.7% of filtered)
+  Depressariidae: 56168 (2.7% of filtered)
+  Hesperiidae: 53988 (2.6% of filtered)
+  Gracillariidae: 50523 (2.4% of filtered)
+  Notodontidae: 45366 (2.2% of filtered)
+  Lycaenidae: 42301 (2.0% of filtered)
+

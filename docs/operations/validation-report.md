@@ -2,8 +2,24 @@
 
 ## Scope
 
-This report records the hack-environment validation performed for class
-filtering, Omni-DNA embedding, FAISS/Parquet serialization, and species splitting.
+This report records the hack-environment validation performed for Leray
+cropping, class filtering, Omni-DNA embedding, FAISS/Parquet serialization,
+and species splitting.
+
+## Leray cropping
+
+Script: `src/evospaice/ingest/extract_primer_regions.py` (v0.2.0), Leray
+forward primer `GGWACWGGWTGAACWGTWTAYCCYCC`, exact IUPAC match only, cropped
+from the end of the primer to the end of the read. Records with no match, or
+with a window outside 140–600 bp, are discarded.
+
+- input: `BOLD_Public.27-Mar-2026.fasta`, 20,842,357 records
+- COI-5P records: 19,215,510
+- output: `BOLD_Public_27-Mar-2026_leray.fasta`, 7,303,227 records (38%)
+- verified as unaltered sub-sequences of their source record: 7,303,227 (100%)
+- cropped length: min 140, median 312, max 600 bp
+
+Full check: [leray-validation-report.md](leray-validation-report.md).
 
 ## Class filter
 
