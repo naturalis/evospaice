@@ -19,7 +19,7 @@ version = "0.1.0"
 description = "A scaled reference tree from barcode embeddings: taxonomy gives the shape, embeddings resolve and scale it."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"   # upper bound keeps us on Python versions with faiss-cpu wheels
-license = "CC0-1.0"                 # outputs are public domain; adjust if the code should carry a different licence
+license = "CC0-1.0"                 # Taxonium viewer files carry a separate GPL-3.0-only notice
 authors = [
     { name = "Naturalis Biodiversity Center" },
 ]
@@ -31,7 +31,7 @@ dependencies = [
     "numpy>=1.26",
     "scipy>=1.11",         # lsq_linear for the NNLS branch-length solve
     "biopython>=1.83",     # FASTA parsing, sequence handling, primer/window search
-    "scikit-bio>=0.6",     # Neighbor-Joining (skbio.tree.nj)
+    "scikit-bio>=0.6.3",   # optimized NJ and in-place midpoint rooting
     "dendropy>=4.6",       # tree manipulation and Newick I/O
     "faiss-cpu>=1.8",      # fast nearest-neighbour lookups over vectors
     "sourmash>=4.8",       # FracMinHash sketches — the k-mer distance baseline
